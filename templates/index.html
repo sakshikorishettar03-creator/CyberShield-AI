@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CyberShield AI — Cybersecurity awareness and threat detection platform for Phishing, Digital Arrest Scams, Deceptive URLs, and Malicious Applications." />
+  <title>CyberShield AI — Cyber Security Awareness &amp; Threat Scanner</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Background ambient glow & cyber grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="CyberShield AI Home">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CyberShield AI Shield Logo" class="brand-logo" width="38" height="38" />
+        <span class="brand-text">
+          <span class="brand-name">CyberShield <span class="accent-gradient">AI</span></span>
+          <span class="brand-tag">Threat Intelligence &amp; Awareness</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#threats" class="nav-link">Threats</a>
+        <a href="#scanner" class="nav-link">Scanner</a>
+        <a href="#apk-inspector" class="nav-link">APK Guard</a>
+        <a href="#history" class="nav-link">History</a>
+        <a href="#safety-tips" class="nav-link">Safety Tips</a>
+        <a href="#emergency" class="nav-link">Emergency</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#scanner" class="btn btn-primary btn-sm nav-cta">Scan Message</a>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO / HOME SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Real-Time Heuristic Cyber Defense &amp; Education
+          </div>
+          <h1 class="hero-title">Stay One Step Ahead of Cyber Threats.</h1>
+          <p class="hero-subtitle">
+            CyberShield AI empowers everyday users to inspect suspicious SMS, WhatsApp messages, emails, deceptive links,
+            digital arrest scam scripts, and Android APK permissions before falling victim to cyber fraud.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#scanner" id="hero-get-started" class="btn btn-primary btn-lg">
+              <span>Get Started</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#threats" class="btn btn-outline btn-lg">
+              <span>Explore Threats</span>
+            </a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Zero Link Execution</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Static APK Inspection</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Privacy-Masked History</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cyber-Defense Radar Illustration -->
+        <div class="hero-visual">
+          <div class="glass-card radar-card">
+            <div class="radar-header">
+              <span class="status-pill"><span class="pulse-dot green"></span> Defense Engine Active</span>
+              <span class="mono-tag">v2.4 Heuristic Core</span>
+            </div>
+            <div class="radar-stage" aria-hidden="true">
+              <svg class="radar-svg" viewBox="0 0 320 320" fill="none">
+                <defs>
+                  <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="70%" stop-color="#a855f7" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#050814" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="sweepGrad" x1="160" y1="160" x2="290" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  </linearGradient>
+                </defs>
+                <circle cx="160" cy="160" r="145" fill="url(#radarGlow)" />
+                <circle cx="160" cy="160" r="130" stroke="#38bdf8" stroke-opacity="0.2" stroke-dasharray="6 6" />
+                <circle cx="160" cy="160" r="92" stroke="#06b6d4" stroke-opacity="0.25" />
+                <circle cx="160" cy="160" r="54" stroke="#a855f7" stroke-opacity="0.35" />
+                <line x1="160" y1="20" x2="160" y2="300" stroke="#38bdf8" stroke-opacity="0.14" />
+                <line x1="20" y1="160" x2="300" y2="160" stroke="#38bdf8" stroke-opacity="0.14" />
+                <g class="radar-sweep">
+                  <path d="M160 160 L160 30 A130 130 0 0 1 272 95 Z" fill="url(#sweepGrad)" />
+                </g>
+                <!-- Center Shield -->
+                <path d="M160 116L128 129V156C128 178 141.5 196.5 160 202C178.5 196.5 192 178 192 156V129L160 116Z" fill="#0b132b" stroke="#38bdf8" stroke-width="2.5"/>
+                <path d="M148 158L156.5 166.5L174 148" stroke="#06b6d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Threat nodes -->
+                <circle cx="242" cy="96" r="5" fill="#f43f5e" class="node-pulse" />
+                <circle cx="88" cy="108" r="5" fill="#f59e0b" class="node-pulse delay-1" />
+                <circle cx="222" cy="232" r="5" fill="#38bdf8" class="node-pulse delay-2" />
+              </svg>
+            </div>
+            <div class="radar-telemetry">
+              <div class="telemetry-chip">
+                <span class="t-dot danger"></span>
+                <span>Phishing &amp; Lookalike URLs</span>
+              </div>
+              <div class="telemetry-chip">
+                <span class="t-dot warn"></span>
+                <span>Digital Arrest Coercion</span>
+              </div>
+              <div class="telemetry-chip">
+                <span class="t-dot info"></span>
+                <span>APK Permission Audit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Statistics Cards -->
+      <div class="container stats-grid" aria-label="Platform Scan Statistics">
+        <div class="glass-card stat-card">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="stat-total-scans">0</div>
+            <div class="stat-label">Total Scans Completed</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="stat-high-risk">0</div>
+            <div class="stat-label">High-Risk Threats Flagged</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="stat-urls-scanned">0</div>
+            <div class="stat-label">URL-Focused Scans</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="stat-apks-inspected">0</div>
+            <div class="stat-label">APKs Statically Inspected</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How CyberShield AI Protects You -->
+      <div class="container how-section">
+        <div class="section-head compact">
+          <span class="section-eyebrow">Multi-Layer Defense Pipeline</span>
+          <h2>How CyberShield AI Protects You</h2>
+        </div>
+        <div class="how-grid">
+          <article class="glass-card how-card">
+            <span class="step-num">01</span>
+            <h3>Phishing &amp; Social Engineering Engine</h3>
+            <p>Detects fake KYC alerts, account suspension threats, lottery lures, OTP/password harvesting, and brand impersonation across SMS, WhatsApp, and emails.</p>
+          </article>
+          <article class="glass-card how-card">
+            <span class="step-num">02</span>
+            <h3>Deceptive URL Inspection</h3>
+            <p>Statically inspects URLs for shorteners, IP hosts, Punycode lookalikes, typosquatted brand domains, <code>@</code> redirects, risky TLDs, and executable downloads without visiting them.</p>
+          </article>
+          <article class="glass-card how-card">
+            <span class="step-num">03</span>
+            <h3>Digital Arrest Scam Shield</h3>
+            <p>Recognizes fake Police, CBI, ED, NCB, and TRAI intimidation scripts demanding video-call interrogation, screen sharing, or money transfers for "verification".</p>
+          </article>
+          <article class="glass-card how-card">
+            <span class="step-num">04</span>
+            <h3>Static APK &amp; Recovery Guidance</h3>
+            <p>Extracts SHA-256 hashes and AndroidManifest.xml permissions safely without executing files, paired with step-by-step Indian cybercrime reporting (1930).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THREAT AWARENESS SECTION -->
+    <section id="threats" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Know Your Adversary</span>
+          <h2>Major Cyber Threats Targeting Everyday Users</h2>
+          <p>Understand how scammers operate, spot red flags early, and inspect real-world educational examples.</p>
+        </div>
+
+        <div class="threats-grid">
+          <!-- A. Phishing Attacks -->
+          <article class="glass-card threat-card">
+            <div class="threat-card-top">
+              <div class="threat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <span class="threat-badge">Social Engineering</span>
+            </div>
+            <h3>Phishing Attacks</h3>
+            <p class="threat-desc">
+              Attackers send deceptive emails, SMS messages, or fake websites impersonating banks, courier services, or payment apps to steal OTPs, passwords, and card details.
+            </p>
+            <div class="threat-list-box">
+              <h4>Common Warning Signs</h4>
+              <ul>
+                <li>Urgent threats like "Account suspended in 24 hours" or "Update KYC immediately".</li>
+                <li>Lookalike links (e.g., <code>sbi-kyc-verify.top</code>) or shortened URLs.</li>
+                <li>Requests for OTP, PIN, CVV, or netbanking passwords.</li>
+              </ul>
+            </div>
+            <div class="threat-example-box">
+              <span class="example-label">Educational Example</span>
+              <p>"Dear Customer, your SBI YONO account is blocked due to incomplete KYC. Update immediately at http://sbi-kyc-alert.top/login or account will close today."</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-full learn-more-btn" data-threat="phishing">
+              Learn More &amp; Inspect Tactics
+            </button>
+          </article>
+
+          <!-- B. Digital Arrest Scams -->
+          <article class="glass-card threat-card">
+            <div class="threat-card-top">
+              <div class="threat-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <span class="threat-badge danger">High Coercion</span>
+            </div>
+            <h3>Digital Arrest Scams</h3>
+            <p class="threat-desc">
+              Fraudsters impersonate Police, CBI, ED, NCB, or TRAI officers on voice/video calls, claiming your Aadhaar or parcel is linked to crime and placing you under fake "digital arrest".
+            </p>
+            <div class="threat-list-box">
+              <h4>Warning Signs &amp; Tactics</h4>
+              <ul>
+                <li>Fake police-station backdrops on Skype/WhatsApp video calls.</li>
+                <li>Demands to stay on camera, keep it confidential, or share your screen.</li>
+                <li>Pressure to transfer money to an "RBI verification account" to avoid arrest.</li>
+              </ul>
+            </div>
+            <div class="threat-example-box">
+              <span class="example-label">Safety Instruction</span>
+              <p>Indian law enforcement NEVER conducts arrests or interrogations via video call or demands money for verification. Hang up immediately and call 1930.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-full learn-more-btn" data-threat="digital_arrest">
+              Learn More &amp; Defense Steps
+            </button>
+          </article>
+
+          <!-- C. Malicious Applications -->
+          <article class="glass-card threat-card">
+            <div class="threat-card-top">
+              <div class="threat-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+              </div>
+              <span class="threat-badge warn">Mobile Malware</span>
+            </div>
+            <h3>Malicious Applications</h3>
+            <p class="threat-desc">
+              Harmful Android APK files shared via WhatsApp or phishing sites disguise themselves as bank KYC apps, wedding invites, or rewards—secretly installing spyware and OTP stealers.
+            </p>
+            <div class="threat-list-box">
+              <h4>Common Warning Signs</h4>
+              <ul>
+                <li>Sent directly as <code>.apk</code> files over WhatsApp, Telegram, or SMS links.</li>
+                <li>Requests excessive permissions: SMS, Accessibility, Overlay, Contacts.</li>
+                <li>Requests "Install unknown apps" permission outside Google Play Store.</li>
+              </ul>
+            </div>
+            <div class="threat-example-box">
+              <span class="example-label">How to Install Safely</span>
+              <p>Only install apps from Google Play Store / Apple App Store, keep Play Protect ON, and audit app permissions before tapping Allow.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-full learn-more-btn" data-threat="malicious_apps">
+              Learn More &amp; Safe Habits
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI-POWERED SUSPICIOUS MESSAGE SCANNER -->
+    <section id="scanner" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Core Detection Workbench</span>
+          <h2>AI-Powered Suspicious Message &amp; URL Scanner</h2>
+          <p>Paste any SMS, WhatsApp forward, email, website URL, or caller script claiming to be from a bank, police, or government agency.</p>
+        </div>
+
+        <div class="scanner-layout">
+          <!-- Input Panel -->
+          <div class="glass-card scanner-input-card">
+            <div class="panel-header">
+              <div>
+                <h3>Submit Content for Inspection</h3>
+                <p class="panel-sub">Analyzed locally by Flask heuristic engines—suspicious links are never opened or fetched.</p>
+              </div>
+              <span class="tooltip-trigger" tabindex="0" data-tooltip="CyberShield AI evaluates phishing patterns, URL structure, Digital Arrest coercion cues, and high-risk keywords using weighted scoring rules.">?</span>
+            </div>
+
+            <div class="channel-pills" role="group" aria-label="Input content type">
+              <button type="button" class="channel-pill active" data-channel="auto">Auto-Detect</button>
+              <button type="button" class="channel-pill" data-channel="sms">SMS / WhatsApp</button>
+              <button type="button" class="channel-pill" data-channel="email">Email</button>
+              <button type="button" class="channel-pill" data-channel="url">Website URL</button>
+            </div>
+
+            <div class="sample-bar">
+              <span class="sample-label">Test Scenarios:</span>
+              <button type="button" class="sample-chip high" data-sample="phishing_high">High: Bank KYC Phish</button>
+              <button type="button" class="sample-chip high" data-sample="arrest_high">High: Digital Arrest (CBI)</button>
+              <button type="button" class="sample-chip med" data-sample="delivery_med">Medium: Delivery URL</button>
+              <button type="button" class="sample-chip low" data-sample="safe_low">Low: Normal Message</button>
+            </div>
+
+            <div class="textarea-wrap">
+              <label for="scanner-input" class="sr-only">Suspicious message, email, or URL</label>
+              <textarea
+                id="scanner-input"
+                rows="8"
+                maxlength="10000"
+                placeholder="Paste a suspicious SMS, WhatsApp message, email text, or URL here...&#10;&#10;Example: URGENT: Your HDFC Bank account is suspended. Complete KYC within 2 hours at http://hdfc-kyc-verify.top/login and share OTP."
+              ></textarea>
+              <div class="textarea-meta">
+                <span id="char-counter">0 / 10,000 characters</span>
+                <span id="scanner-validation-msg" class="validation-msg" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="scanner-actions">
+              <button type="button" id="scan-btn" class="btn btn-primary btn-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Scan Message</span>
+              </button>
+              <button type="button" id="example-btn" class="btn btn-outline">
+                Example Message
+              </button>
+              <button type="button" id="clear-btn" class="btn btn-ghost">
+                Clear
+              </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="scan-loader" class="scan-loader hidden" aria-live="polite">
+              <div class="loader-ring"></div>
+              <div>
+                <strong>Running Multi-Layer Threat Analysis...</strong>
+                <p id="loader-step-text">Inspecting phishing cues, deceptive URLs, and digital arrest patterns</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output / Results Dashboard -->
+          <div class="glass-card scanner-result-card" id="scan-result-panel" aria-live="polite">
+            <!-- Empty Placeholder -->
+            <div id="result-empty" class="result-empty">
+              <div class="empty-shield">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3>Ready to Inspect</h3>
+              <p>Paste a message or click one of the <strong>Test Scenarios</strong> on the left to view the weighted risk score, circular meter, flagged URLs, and recommended actions.</p>
+              <div class="risk-legend">
+                <span class="legend-item low">0–24 LOW RISK</span>
+                <span class="legend-item med">25–59 MEDIUM RISK</span>
+                <span class="legend-item high">60–100 HIGH RISK</span>
+              </div>
+            </div>
+
+            <!-- Active Scan Result -->
+            <div id="result-content" class="result-content hidden">
+              <div class="result-top-row">
+                <!-- Animated Circular Risk Meter -->
+                <div class="risk-gauge-wrap">
+                  <svg class="risk-gauge" viewBox="0 0 140 140" aria-hidden="true">
+                    <circle class="gauge-bg" cx="70" cy="70" r="58" />
+                    <circle class="gauge-progress" id="gauge-progress" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+                  </svg>
+                  <div class="gauge-center">
+                    <span class="gauge-score" id="result-score-num">0</span>
+                    <span class="gauge-pct" id="result-score-pct">0%</span>
+                  </div>
+                </div>
+
+                <div class="result-summary-col">
+                  <div class="result-badge-row">
+                    <span id="result-risk-badge" class="risk-badge low">LOW RISK</span>
+                    <span id="result-type-tag" class="meta-chip">MESSAGE</span>
+                  </div>
+                  <p id="result-summary-notice" class="result-summary-text"></p>
+                  <div class="result-toolbar">
+                    <button type="button" id="copy-result-btn" class="btn btn-outline btn-sm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      Copy Results
+                    </button>
+                    <button type="button" id="download-pdf-btn" class="btn btn-primary btn-sm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Download PDF
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-score Breakdown -->
+              <div class="breakdown-grid">
+                <div class="mini-bar-item">
+                  <div class="mini-bar-head"><span>Phishing</span><span id="bd-phishing">0</span></div>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" id="bd-phishing-bar"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-head"><span>Deceptive URL</span><span id="bd-url">0</span></div>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" id="bd-url-bar"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-head"><span>Digital Arrest</span><span id="bd-arrest">0</span></div>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" id="bd-arrest-bar"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-head"><span>High-Risk Keywords</span><span id="bd-keywords">0</span></div>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" id="bd-keywords-bar"></div></div>
+                </div>
+              </div>
+
+              <!-- Detected Threats & Keywords -->
+              <div class="result-blocks">
+                <div class="result-block">
+                  <h4>Detected Threats</h4>
+                  <div id="result-threats" class="chip-list"></div>
+                </div>
+
+                <div class="result-block">
+                  <h4>Suspicious Keywords</h4>
+                  <div id="result-keywords" class="chip-list"></div>
+                </div>
+
+                <div class="result-block" id="result-urls-block">
+                  <h4>Inspected URLs <span class="tooltip-trigger" tabindex="0" data-tooltip="URLs are displayed as inert text and are never automatically opened or queried.">?</span></h4>
+                  <div id="result-urls" class="url-list"></div>
+                </div>
+
+                <div class="result-block">
+                  <h4>Why This Was Flagged / Analysis Findings</h4>
+                  <ul id="result-reasons" class="clean-list"></ul>
+                </div>
+
+                <div class="result-block">
+                  <h4>Recommended Safety Actions</h4>
+                  <ul id="result-actions" class="action-list"></ul>
+                </div>
+              </div>
+
+              <div class="disclaimer-box" id="result-disclaimer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MALICIOUS APPLICATION AWARENESS & APK INSPECTOR -->
+    <section id="apk-inspector" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Mobile App Security</span>
+          <h2>Malicious Application Awareness &amp; Static APK Inspector</h2>
+          <p>Learn why sideloaded APKs are dangerous and safely inspect an Android <code>.apk</code> archive for SHA-256 hash, manifest structure, and excessive permissions—without executing the file.</p>
+        </div>
+
+        <div class="apk-layout">
+          <!-- Educational Info + Dangerous Permissions Guide -->
+          <div class="glass-card apk-edu-card">
+            <h3>Why Fake APKs Are High-Risk</h3>
+            <p class="muted-text">
+              Cybercriminals send disguised <code>.apk</code> files (like "Bank KYC Update.apk", "Traffic Challan.apk", or "Wedding Card.apk") on WhatsApp. Once installed, they abuse Android permissions to read bank OTPs, mirror your screen, or silently install secondary payloads.
+            </p>
+            <div class="perm-guide-list">
+              <div class="perm-guide-item">
+                <span class="sev-pill critical">CRITICAL</span>
+                <div>
+                  <strong>BIND_ACCESSIBILITY_SERVICE &amp; BIND_DEVICE_ADMIN</strong>
+                  <p>Reads screen content, clicks buttons automatically, and blocks uninstallation.</p>
+                </div>
+              </div>
+              <div class="perm-guide-item">
+                <span class="sev-pill high">HIGH</span>
+                <div>
+                  <strong>READ_SMS / RECEIVE_SMS / SYSTEM_ALERT_WINDOW</strong>
+                  <p>Intercepts banking OTPs and draws fake login overlays on top of genuine banking apps.</p>
+                </div>
+              </div>
+              <div class="perm-guide-item">
+                <span class="sev-pill critical">CRITICAL</span>
+                <div>
+                  <strong>REQUEST_INSTALL_PACKAGES</strong>
+                  <p>Allows an app to act as a dropper and install additional hidden malware packages.</p>
+                </div>
+              </div>
+              <div class="perm-guide-item">
+                <span class="sev-pill sensitive">SENSITIVE</span>
+                <div>
+                  <strong>READ_CONTACTS / RECORD_AUDIO / LOCATION</strong>
+                  <p>Harvests contact lists (abused in loan-app extortion) or records private audio/location.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="safe-install-box">
+              <h4>Safe Installation Checklist</h4>
+              <ul>
+                <li>Install apps strictly from Google Play Store or Apple App Store.</li>
+                <li>Disable "Install unknown apps" for WhatsApp, Chrome, and File Managers.</li>
+                <li>Never trust an app that asks for SMS or Accessibility permissions unnecessarily.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Upload & Static Inspection Dashboard -->
+          <div class="glass-card apk-upload-card">
+            <div class="panel-header">
+              <div>
+                <h3>Static APK Inspector</h3>
+                <p class="panel-sub">Files are inspected read-only in Python and never executed.</p>
+              </div>
+              <span class="meta-chip">Max 25 MB</span>
+            </div>
+
+            <form id="apk-form" class="apk-dropzone" tabindex="0">
+              <input type="file" id="apk-file-input" accept=".apk" hidden />
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p class="dropzone-title">Drag &amp; drop an <code>.apk</code> file here, or <button type="button" id="apk-browse-btn" class="link-btn">browse device</button></p>
+              <p class="dropzone-file" id="apk-selected-name">No file selected</p>
+              <div class="apk-btn-row">
+                <button type="submit" id="apk-scan-btn" class="btn btn-primary">Inspect APK Statically</button>
+                <button type="button" id="apk-demo-btn" class="btn btn-outline">Test Demo APK</button>
+              </div>
+            </form>
+
+            <div id="apk-loader" class="scan-loader hidden">
+              <div class="loader-ring"></div>
+              <div>
+                <strong>Inspecting APK Archive &amp; Manifest...</strong>
+                <p>Computing SHA-256 hash and parsing AndroidManifest.xml permissions</p>
+              </div>
+            </div>
+
+            <!-- APK Result Output -->
+            <div id="apk-result-panel" class="apk-result-panel hidden">
+              <div class="apk-result-header">
+                <div>
+                  <span id="apk-risk-badge" class="risk-badge low">LOW RISK</span>
+                  <span class="meta-chip" id="apk-risk-score-chip">Score: 0/100</span>
+                </div>
+                <button type="button" id="apk-pdf-btn" class="btn btn-outline btn-sm">Download PDF</button>
+              </div>
+
+              <div id="apk-warning-banner" class="warning-banner hidden"></div>
+
+              <div class="apk-meta-grid">
+                <div class="meta-box"><span>File Name</span><strong id="apk-meta-name">-</strong></div>
+                <div class="meta-box"><span>File Size</span><strong id="apk-meta-size">-</strong></div>
+                <div class="meta-box"><span>File Type</span><strong id="apk-meta-type">-</strong></div>
+                <div class="meta-box"><span>Package Hint</span><strong id="apk-meta-pkg">-</strong></div>
+                <div class="meta-box full">
+                  <span>SHA-256 Hash</span>
+                  <div class="hash-row">
+                    <code id="apk-meta-sha256">-</code>
+                    <button type="button" id="copy-sha-btn" class="btn btn-ghost btn-sm">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="apk-structure-row" id="apk-structure-chips"></div>
+
+              <div class="apk-perm-section">
+                <h4>Extracted Manifest Permissions (<span id="apk-perm-count">0</span>)</h4>
+                <div id="apk-permissions-list" class="apk-permissions-list"></div>
+              </div>
+
+              <div class="disclaimer-box" id="apk-limitations-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SCAN HISTORY DASHBOARD -->
+    <section id="history" class="section">
+      <div class="container">
+        <div class="section-head row-between">
+          <div>
+            <span class="section-eyebrow">Audit Log</span>
+            <h2>Scan History Dashboard</h2>
+            <p>Stored securely in SQLite with automatic PII masking for phone numbers, emails, and OTP digits.</p>
+          </div>
+          <div class="history-toolbar">
+            <button type="button" id="refresh-history-btn" class="btn btn-outline btn-sm">Refresh</button>
+            <button type="button" id="clear-history-btn" class="btn btn-danger-outline btn-sm">Clear History</button>
+          </div>
+        </div>
+
+        <div class="glass-card history-card">
+          <div class="table-responsive">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time (UTC)</th>
+                  <th>Type</th>
+                  <th>Masked Content Preview</th>
+                  <th>Score</th>
+                  <th>Risk Level</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr>
+                  <td colspan="6" class="empty-table-cell">No scans recorded yet. Run a message, URL, or APK scan to see history here.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CYBERSECURITY SAFETY TIPS & DO'S / DON'TS -->
+    <section id="safety-tips" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Everyday Cyber Hygiene</span>
+          <h2>Cybersecurity Safety Tips &amp; Golden Rules</h2>
+          <p>Practical habits that neutralize over 90% of phishing, social engineering, and malicious app attacks.</p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="glass-card tip-card">
+            <div class="tip-num">01</div>
+            <h3>Never Share OTPs or Passwords</h3>
+            <p>Banks, RBI, police, and customer care executives never need your OTP, ATM PIN, CVV, or netbanking password.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">02</div>
+            <h3>Never Trust Unknown Links</h3>
+            <p>Avoid clicking urgent links in SMS, WhatsApp forwards, or unsolicited emails—especially shortened or misspelled URLs.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">03</div>
+            <h3>Verify Official Websites</h3>
+            <p>Type the official domain manually or use the organization's verified mobile app. Remember: HTTPS padlock alone does not prove legitimacy.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">04</div>
+            <h3>Avoid Unknown APK Files</h3>
+            <p>Never install <code>.apk</code> files received over chat or browsers. Only download apps from Google Play Store or official stores.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">05</div>
+            <h3>Enable Two-Factor Authentication</h3>
+            <p>Turn on 2FA (prefer authenticator apps or hardware keys) on email, banking, UPI, and social accounts.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">06</div>
+            <h3>Use Strong Unique Passwords</h3>
+            <p>Use 12+ character passphrases with mixed characters and never reuse the same password across banking and social platforms.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">07</div>
+            <h3>Keep Apps &amp; OS Updated</h3>
+            <p>Install Android, iOS, browser, and app security patches promptly to close known zero-day vulnerabilities.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">08</div>
+            <h3>Never Transfer Money Under Threat</h3>
+            <p>No government body demands money transfers to "clear charges" or verify accounts during a phone or video call.</p>
+          </article>
+          <article class="glass-card tip-card">
+            <div class="tip-num">09</div>
+            <h3>Verify Calls via Official Channels</h3>
+            <p>If someone claims to be from your bank or police, hang up and call the official helpline listed on your card back or government site.</p>
+          </article>
+        </div>
+
+        <!-- Do's and Don'ts -->
+        <div class="dos-donts-grid">
+          <div class="glass-card dos-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              DO's — Smart Security Habits
+            </h3>
+            <ul>
+              <li>Verify sender domains character by character before trusting any message.</li>
+              <li>Enable instant SMS/email transaction alerts and low UPI daily limits.</li>
+              <li>Use Google Play Protect and audit app permissions monthly.</li>
+              <li>Call <strong>1930</strong> immediately during the "Golden Hour" if money is lost.</li>
+              <li>Educate parents and senior citizens about fake "digital arrest" video calls.</li>
+            </ul>
+          </div>
+          <div class="glass-card donts-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              DON'Ts — Common Traps to Avoid
+            </h3>
+            <ul>
+              <li>Don't share OTPs, PINs, or remote screen-sharing codes (AnyDesk/TeamViewer).</li>
+              <li>Don't stay on intimidating Skype/WhatsApp video calls claiming "digital arrest".</li>
+              <li>Don't install APK files for KYC updates, courier tracking, or wedding invites.</li>
+              <li>Don't scan a QR code or enter your UPI PIN to <em>receive</em> money.</li>
+              <li>Don't panic under countdown timers or "last warning" threat messages.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EMERGENCY HELP & REPORTING -->
+    <section id="emergency" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Incident Response</span>
+          <h2>Emergency Help &amp; Cybercrime Reporting</h2>
+          <p>Immediate, step-by-step response playbooks if you clicked a link, shared an OTP, installed a suspicious app, or received a digital arrest threat.</p>
+        </div>
+
+        <!-- Official India Reporting Spotlight -->
+        <div class="glass-card emergency-banner">
+          <div class="emergency-banner-info">
+            <span class="threat-badge danger">Official Government Channels (India)</span>
+            <h3>National Cyber Crime Reporting Portal &amp; 24/7 Helpline</h3>
+            <p>
+              Operated by the Ministry of Home Affairs (I4C). During financial cyber fraud, acting within the <strong>"Golden Hour"</strong>
+              by calling <strong>1930</strong> immediately helps banks and law enforcement freeze fraudulent transfers before funds are withdrawn.
+            </p>
+            <div class="helpline-pills">
+              <div class="helpline-pill">
+                <span>24/7 Toll-Free Helpline</span>
+                <strong>1930</strong>
+              </div>
+              <div class="helpline-pill">
+                <span>Official Portal</span>
+                <strong>cybercrime.gov.in</strong>
+              </div>
+            </div>
+          </div>
+          <div class="emergency-banner-cta">
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-lg" id="report-cybercrime-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Report Cybercrime
+            </a>
+            <span class="cta-note">Opens official cybercrime.gov.in in a new tab</span>
+          </div>
+        </div>
+
+        <!-- Interactive Scenario Playbooks -->
+        <div class="emergency-tabs-wrap glass-card">
+          <div class="emergency-tabs" role="tablist" aria-label="Emergency Response Scenarios">
+            <button type="button" class="em-tab active" role="tab" aria-selected="true" data-em="clicked_link">Clicked Suspicious Link</button>
+            <button type="button" class="em-tab" role="tab" aria-selected="false" data-em="shared_otp">Shared OTP / PIN</button>
+            <button type="button" class="em-tab" role="tab" aria-selected="false" data-em="installed_apk">Installed Suspicious App</button>
+            <button type="button" class="em-tab" role="tab" aria-selected="false" data-em="digital_arrest">Digital Arrest Threat</button>
+            <button type="button" class="em-tab" role="tab" aria-selected="false" data-em="secure_accounts">Secure Accounts</button>
+            <button type="button" class="em-tab" role="tab" aria-selected="false" data-em="report_guide">Filing a Complaint</button>
+          </div>
+
+          <div class="em-panel" id="em-panel-content" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE FAQ & ABOUT SECTION -->
+    <section id="faq" class="section">
+      <div class="container faq-about-grid">
+        <div>
+          <div class="section-head compact">
+            <span class="section-eyebrow">Questions Answered</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>If CyberShield AI shows 0 / LOW RISK, is the message 100% safe?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a">
+                <p>No automated tool can guarantee 100% safety. CyberShield AI detects known phishing patterns, deceptive URL traits, and scam indicators. Brand-new social engineering tricks or trusted-looking messages from compromised accounts may not trigger keywords—always verify independently.</p>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Does an HTTPS padlock mean a website is legitimate?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a">
+                <p>No. HTTPS only means the connection between your browser and that server is encrypted. Phishing websites routinely obtain free SSL/TLS certificates to display the padlock icon while stealing credentials.</p>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>What is a "Digital Arrest" scam and is it legal in India?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a">
+                <p>There is NO concept of "digital arrest" in Indian law. Scammers impersonating CBI, ED, Police, or NCB use fake uniforms and video calls to isolate victims and extort money. Disconnect immediately and report on 1930 or cybercrime.gov.in.</p>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How does the APK Inspector work without executing malware?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a">
+                <p>APK files are ZIP archives. Our Python backend computes the SHA-256 hash, reads ZIP entries safely, and decodes the binary AndroidManifest.xml string pool to inspect requested permissions without ever executing code. It is an educational static audit, not a full antivirus sandbox.</p>
+              </div>
+            </div>
+
+            <div class="glass-card faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How is my privacy protected in Scan History?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a">
+                <p>Before saving previews to SQLite, CyberShield AI automatically masks email addresses, phone/account/card digit sequences, and OTP codes. You can also delete individual history entries or clear all history anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="about">
+          <div class="section-head compact">
+            <span class="section-eyebrow">Platform Mission</span>
+            <h2>About CyberShield AI</h2>
+          </div>
+          <div class="glass-card about-card">
+            <h3>Built for Real-World Cyber Resilience</h3>
+            <p>
+              CyberShield AI combines deterministic cybersecurity heuristics, transparent risk scoring, static Android package analysis, and localized emergency guidance into one accessible platform.
+            </p>
+            <div class="about-pillars">
+              <div class="pillar">
+                <strong>Transparent Weighted Scoring</strong>
+                <span>Every risk score (0–100) is computed from modular Python rules across Phishing, URLs, Digital Arrest, and High-Risk Keywords—never random numbers.</span>
+              </div>
+              <div class="pillar">
+                <strong>Safety-First Architecture</strong>
+                <span>Submitted URLs are never visited or crawled, and uploaded APKs are inspected statically and immediately removed after hashing.</span>
+              </div>
+              <div class="pillar">
+                <strong>Accessible Awareness</strong>
+                <span>Designed for students, families, and senior citizens to learn red flags, export PDF incident summaries, and reach official helplines rapidly.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT & FEEDBACK FORM -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="glass-card contact-card">
+          <div class="contact-info">
+            <span class="section-eyebrow">Reach Out</span>
+            <h2>Contact &amp; Feedback</h2>
+            <p>Have suggestions for new scam patterns, found a deceptive domain trend, or want to share feedback on CyberShield AI? Send us a message directly.</p>
+            <div class="contact-highlights">
+              <div><strong>Hackathon &amp; Demo Ready</strong><span>Backed by Flask REST API &amp; SQLite persistence</span></div>
+              <div><strong>Educational Disclaimer</strong><span>For live fraud emergencies in India, always dial <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong> directly.</span></div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" name="name" required minlength="2" maxlength="100" placeholder="e.g., Aarav Sharma" />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" name="email" required placeholder="aarav@example.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Topic / Subject</label>
+              <input type="text" id="contact-subject" name="subject" maxlength="120" placeholder="e.g., Report new scam pattern / Platform feedback" />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required minlength="10" maxlength="2000" placeholder="Write your feedback, question, or scam pattern suggestion..."></textarea>
+            </div>
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-lg">
+              Send Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CyberShield AI Logo" width="32" height="32" />
+        <div>
+          <strong>CyberShield AI</strong>
+          <p>Empowering users against Phishing, Digital Arrest Scams &amp; Malicious APKs.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#threats">Threats</a>
+        <a href="#scanner">Scanner</a>
+        <a href="#apk-inspector">APK Guard</a>
+        <a href="#history">History</a>
+        <a href="#emergency">Helpline 1930</a>
+      </div>
+      <div class="footer-note">
+        India Cyber Crime Helpline: <strong>1930</strong> &bull;
+        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Threat Deep-Dive Modal & History Detail Modal -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modal-eyebrow" class="threat-badge">Threat Brief</span>
+          <h3 id="modal-title">Details</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
